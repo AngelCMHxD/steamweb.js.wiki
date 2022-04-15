@@ -12,7 +12,8 @@ const steam = require("steamweb.js")
 const steamWeb = new steam.SteamWeb("<steam web api token here>")
 
 (async () => {
-    console.log(steamWeb.get)
+    const playerSummaries = await steamWeb.getPlayerSummaries("76561198999221230")
+    console.log(playerSummaries)
 })()
 ```
 ## Documentation
