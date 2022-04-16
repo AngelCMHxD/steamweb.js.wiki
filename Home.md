@@ -17,11 +17,12 @@ const steamWeb = new steam.SteamWeb("<steam web api token here>")
 })()
 ```
 ## Documentation
-# ⚠ THIS DOCUMENTATION ISN'T FINISHED YET! ⚠
 
 Before starting: 
 - You **can** use Steam Names instead of Steam ids, but only if that's the username in his custom url, ex: You can use "AngelCMHxD" if his community profile url is https://steamcommunity.com/id/AngelCMHxD/
 - Arguments followed by a "\*" are optional.
+
+***
 
 Table of Contents
 1. [getNewsForApp](#getnewsforappappid-string-count-number-maxlength-number)
@@ -33,8 +34,10 @@ Table of Contents
 7. [getUserStatsForGame](#getuserstatsforgameuserid-string-appid-string)
 8. [getOwnedGames](#getownedgamesuserid-string-includeappinfo-boolean-includefreegames-boolean)
 9. [getRecentlyPlayedGames](#getrecentlyplayedgamesuserid-string-count-number)
-10. [convertUsernameToId]()
-11. [convertIdToUsername]()
+10. [convertUsernameToId](#convertusernametoidusername-string)
+11. [convertIdToUsername](#convertidtousernameuserid-string)
+
+***
 
 
 ### getNewsForApp(`appId: string, count?: number, maxLength?: number`)
@@ -137,14 +140,63 @@ Arguments:
 1. userId: The id of the user you want to check the stats of.
 2. appId: The id of the app/game where you want to check the stats.
 
-Return a object with the folowing:
+Returns:
+A object containing the folowing:
 - gameName: The name of the game.
 - stats: A array containing stats objects, each object contains the following:
     * name: The name of the stat.
     * value: The value that stat has.
 
 ### getOwnedGames(`userId: string, includeAppInfo?: boolean, includeFreeGames?: boolean`)
+Arguments:
+1. userId: The steam id of a user.
+2. includeAppInfo\*: If you set it to false, you will not get `name` or `hasCommunityVisibleStats`.
+3. includeFreeGames\*: If set to true, it will include free games on the game list.
 
+Returns:
+A object containing the following:
+- gameCount: The number of games that the user owns.
+- games: A array containing game objects, each object contains the following:
+    * appId: The id of the app/game.
+    * name: The name of the app/game.
+    * playtimeForever: The playtime the user has on that game.
+    * imgIconUrl: The url to the icon of the game.
+    * hasCommunityVisibleStats: Is true if the game contains other stats visible in community page.
+    * playtimeWindowsForever: The playtime the user has on that game. (Only in Windows)
+    * playtimeMacForever: The playtime the user has on that game. (Only in Mac)
+    * playtimeLinuxForever: The playtime the user has on that game. (Only in Linux)
 
 ### getRecentlyPlayedGames(`userId: string, count?: number`)
+Arguments:
+1. userId: The steam id of a user.
+2. count\*: The maximun count of games to return.
 
+Returns:
+False if there isn't recent played games, Otherwise:
+
+A object containing the following:
+- gameCount: The number of games that the user has played recently.
+- games: A array containing game objects, each object contains the following:
+    * appId: The id of the app/game.
+    * name: The name of the app/game.
+    * playtimeForever: The playtime the user has on that game.
+    * playtime2Weeks: The playtime the user has on that game during the last 2 weeks.
+    * imgIconUrl: The url to the icon of the game.
+    * hasCommunityVisibleStats: Is true if the game contains other stats visible in community page.
+    * playtimeWindowsForever: The playtime the user has on that game. (Only in Windows)
+    * playtimeMacForever: The playtime the user has on that game. (Only in Mac)
+    * playtimeLinuxForever: The playtime the user has on that game. (Only in Linux)
+
+### convertUsernameToId(`username: string`)
+Arguments:
+1. username: The username of that steam user (only if that's the username in his custom url, ex: You can put "AngelCMHxD" there if his community profile url is https://steamcommunity.com/id/**AngelCMHxD**/)
+
+Returns:
+String with the id of the user
+
+### convertIdToUsername(`userId: string`)
+Arguments:
+1. id: The id of the steam user.
+
+Returns:
+String with the username of that user.
