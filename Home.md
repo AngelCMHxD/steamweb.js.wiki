@@ -24,15 +24,15 @@ Before starting:
 - Arguments followed by a "\*" are optional.
 
 Table of Contents
-1. [getNewsForApp](#getNewsForApp)
-2. [getGlobalAchievementPercentagesForApp](#)
-3. [getPlayersSummaries]()
-4. [getPlayerSummaries]()
-5. [getFriendList]()
-6. [getPlayerAchievements]()
-7. [getUserStatsForGame]()
-8. [getOwnedGames]()
-9. [getRecentlyPlayedGames]()
+1. [getNewsForApp](#getnewsforappappid-string-count-number-maxlength-number)
+2. [getGlobalAchievementPercentagesForApp](#getglobalachievementpercentagesforappappid-string)
+3. [getPlayersSummaries](#getplayerssummariesuserid-string)
+4. [getPlayerSummaries](#getplayersummariesuserid-string)
+5. [getFriendList](#getfriendlistuserid-string)
+6. [getPlayerAchievements](#getplayerachievementsuserid-string-appid-string-filterbyachieved-boolean-lang-string)
+7. [getUserStatsForGame](#getuserstatsforgameuserid-string-appid-string)
+8. [getOwnedGames](#getownedgamesuserid-string-includeappinfo-boolean-includefreegames-boolean)
+9. [getRecentlyPlayedGames](#getrecentlyplayedgamesuserid-string-count-number)
 10. [convertUsernameToId]()
 11. [convertIdToUsername]()
 
@@ -108,7 +108,7 @@ const summaries = await getPlayersSummaries(["AngelCMHxD"])
 console.log(summaries[0])
 ```
 
-### getFriendList(userId: string)
+### getFriendList(`userId: string`)
 Arguments:
 1. userId: The id of a steam user.
 
@@ -118,7 +118,7 @@ If the user has any friends and are public, it will return a array of friends (o
 - steamId: The steam id of the friend.
 - friendsSince: A DateConstructor with the date of when they became friends.
 
-### getPlayerAchievements(userId: string, appId: string, filterByAchieved?: boolean, lang?: string)
+### getPlayerAchievements(`userId: string, appId: string, filterByAchieved?: boolean, lang?: string`)
 Arguments:
 1. userId: The id of the steam user.
 2. appId: The id of the steam app/game you want to check achievements.
@@ -132,7 +132,7 @@ A array with the achievements objects, each achievement object has the following
 - apiName: The name that the api recognizes as the achievement.
 - unlockTime: A date constructor with the date when the player got the achievement.
 
-### getUserStatsForGame(userId: string, appId: string)
+### getUserStatsForGame(`userId: string, appId: string`)
 Arguments:
 1. userId: The id of the user you want to check the stats of.
 2. appId: The id of the app/game where you want to check the stats.
@@ -143,8 +143,8 @@ Return a object with the folowing:
     * name: The name of the stat.
     * value: The value that stat has.
 
-### getOwnedGames(userId: string, includeAppInfo?: boolean, includeFreeGames?: boolean)
+### getOwnedGames(`userId: string, includeAppInfo?: boolean, includeFreeGames?: boolean`)
 
 
-### getRecentlyPlayedGames(userId: string, count?: number)
+### getRecentlyPlayedGames(`userId: string, count?: number`)
 
