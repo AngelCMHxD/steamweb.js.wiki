@@ -19,6 +19,7 @@ const steamWeb = new steam.SteamWeb("<steam web api token here>")
 ## Documentation
 
 Before starting: 
+- You can obtain your own api key here: https://steamcommunity.com/dev/apikey (You can use https://example.com as your domain name)
 - You **can** use Steam Names instead of Steam ids, but only if that's the username in his custom url, ex: You can use "AngelCMHxD" if his community profile url is https://steamcommunity.com/id/AngelCMHxD/
 - Arguments followed by a "\*" are optional.
 
