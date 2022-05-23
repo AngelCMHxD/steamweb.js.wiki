@@ -8,14 +8,28 @@ pnpm i steamweb.js
 ```
 ## Example usage
 ```js
-const steam = require("steamweb.js")
-const steamWeb = new steam.SteamWeb("<steam web api token here>")
+const SteamWeb = require("steamweb.js")
+const steam = new SteamWeb("<steam web api token here>")
 
 (async () => {
-    const playerSummaries = await steamWeb.getPlayerSummaries("76561198999221230")
+    const playerSummaries = await steam.getPlayerSummaries("76561198999221230")
     console.log(playerSummaries)
 })()
 ```
+## ⚠️ Updating from 3.x to 4 ⚠️
+The only thing that changed was the way how the module is imported.
+
+**New:**
+```js
+const SteamWeb = require("steamweb.js")
+const steam = new SteamWeb("<steam web api token here>")
+```
+**Old:**
+```js
+const steam = require("steamweb.js")
+const steamWeb = new steam.SteamWeb("<steam web api token here>")
+```
+
 ## Documentation
 
 ### Before starting: 
